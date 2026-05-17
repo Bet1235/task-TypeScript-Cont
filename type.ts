@@ -30,6 +30,8 @@ class TodoList {
     );
 
     console.log(`Removed id: ${id}`);
+    console.log("Updated Todo List:");
+    console.log(this.todolist);
   }
 
   completeTodo(id: number): void {
@@ -50,7 +52,7 @@ class TodoList {
     }
   }
 
-  filterTodosByCompleted(
+  filterCompletedTodos(
     completed: boolean
   ): IFullTodoItem[] {
     return this.todolist.filter(
@@ -64,7 +66,7 @@ class TodoList {
     );
 
     console.log(
-      "All completed todos cleared"
+      "Completed todos cleared"
     );
   }
 
@@ -99,39 +101,31 @@ class TodoList {
 
 const todo = new TodoList();
 
-todo.addTodo(
-  1,
-  "Learn TypeScript",
-  new Date("2026-05-20")
-);
+todo.addTodo(1, "Learn Web Development", new Date("2026-05-20"));
+todo.addTodo(2, "Build A pop-up Quiz", new Date("2026-05-25"));
+todo.addTodo(3, "Play With The Kids", new Date("2026-05-21"));
+todo.addTodo(4, "Go On A Conference Meeting", new Date("2026-03-25"));
 
-todo.addTodo(
-  2,
-  "Build Todo App",
-  new Date("2026-05-25")
-);
-
-todo.addTodo(
-  3,
-  "Play With The Kids",
-  new Date("2026-05-21")
-);
-todo.removeTodo(3);
 todo.completeTodo(2);
+
+todo.listTodos();
+
+todo.removeTodo(4);
+todo.listTodos();
 
 console.log("Completed Todos:");
 console.log(
-  todo.filterTodosByCompleted(true)
+  todo.filterCompletedTodos(true)
 );
 
 console.log("Incomplete Todos:");
 console.log(
-  todo.filterTodosByCompleted(false)
+  todo.filterCompletedTodos(false)
 );
 
 todo.updateTodoTask(
   1,
-  "Learn Advanced TypeScript"
+ "Learn Advanced Web Development Classes"
 );
 
 console.log("Updated Todo List:");
