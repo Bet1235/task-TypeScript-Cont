@@ -11,7 +11,7 @@ interface IFullTodoItem extends ITodoItem {
 class TodoList {
   private todolist: IFullTodoItem[] = [];
 
-  addTodo(task: string, dueDate: Date): void {
+  addTodo(id:number, task: string, dueDate: Date): void {
     const newTodo: IFullTodoItem = {
       id: this.todolist.length + 1,
       task,
@@ -21,8 +21,74 @@ class TodoList {
 
     this.todolist.push(newTodo);
 
-    console.log(`Added: ${task}`);
+    console.log(`Added No ${id}: ${task}`);
   }
+
+  removeTodo(id: number): void {
+    this.todolist = this.todolist.filter(
+      (todo) => todo.id !== id
+    );
+
+    console.log(`Removed id: ${id}`);
+  }
+
+  completeTodo(id: number): void {
+    const todo = this.todolist.find(
+      (todo) => todo.id === id
+    );
+
+    if (todo) {
+      todo.completed = true;
+
+      console.log(
+        `Todo ${id} marked as completed`
+      );
+    } else {
+      console.log(
+        `Todo with id ${id} not found`
+      );
+    }
+  }
+
+  filterTodosByCompleted(
+    completed: boolean
+  ): IFullTodoItem[] {
+    return this.todolist.filter(
+      (todo) => todo.completed === completed
+    );
+  }
+
+  clearCompletedTodos(): void {
+    this.todolist = this.todolist.filter(
+      (todo) => !todo.completed
+    );
+
+    console.log(
+      "All completed todos cleared"
+    );
+  }
+
+  updateTodoTask(
+    id: number,
+    newTask: string
+  ): void {
+    const todo = this.todolist.find(
+      (todo) => todo.id === id
+    );
+
+    if (todo) {
+      todo.task = newTask;
+
+      console.log(
+        `Todo ${id} updated to: ${newTask}`
+      );
+    } else {
+      console.log(
+        `Todo with id ${id} not found`
+      );
+    }
+  }
+
 
   listTodos(): IFullTodoItem[]{
     // console.log(this.todolist);
@@ -33,7 +99,48 @@ class TodoList {
 
 const todo = new TodoList();
 
-todo.addTodo("Learn TypeScript", new Date("2026-05-20"));
-todo.addTodo("Build Todo App", new Date("2026-05-25"));
+todo.addTodo(
+  1,
+  "Learn TypeScript",
+  new Date("2026-05-20")
+);
 
-todo.listTodos();
+todo.addTodo(
+  2,
+  "Build Todo App",
+  new Date("2026-05-25")
+);
+
+todo.addTodo(
+  3,
+  "Play With The Kids",
+  new Date("2026-05-21")
+);
+todo.removeTodo(3);
+todo.completeTodo(2);
+
+console.log("Completed Todos:");
+console.log(
+  todo.filterTodosByCompleted(true)
+);
+
+console.log("Incomplete Todos:");
+console.log(
+  todo.filterTodosByCompleted(false)
+);
+
+todo.updateTodoTask(
+  1,
+  "Learn Advanced TypeScript"
+);
+
+console.log("Updated Todo List:");
+console.log(todo.listTodos());
+
+todo.clearCompletedTodos();
+
+console.log(
+  "Todo List After Clearing Completed Todos:"
+);
+
+console.log(todo.listTodos());

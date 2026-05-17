@@ -1,0 +1,65 @@
+"use strict";
+class TodoList {
+    todolist = [];
+    addTodo(id, task, dueDate) {
+        const newTodo = {
+            id: this.todolist.length + 1,
+            task,
+            completed: false,
+            dueDate
+        };
+        this.todolist.push(newTodo);
+        console.log(`Added No ${id}: ${task}`);
+    }
+    removeTodo(id) {
+        this.todolist = this.todolist.filter((todo) => todo.id !== id);
+        console.log(`Removed id: ${id}`);
+    }
+    completeTodo(id) {
+        const todo = this.todolist.find((todo) => todo.id === id);
+        if (todo) {
+            todo.completed = true;
+            console.log(`Todo ${id} marked as completed`);
+        }
+        else {
+            console.log(`Todo with id ${id} not found`);
+        }
+    }
+    filterTodosByCompleted(completed) {
+        return this.todolist.filter((todo) => todo.completed === completed);
+    }
+    clearCompletedTodos() {
+        this.todolist = this.todolist.filter((todo) => !todo.completed);
+        console.log("All completed todos cleared");
+    }
+    updateTodoTask(id, newTask) {
+        const todo = this.todolist.find((todo) => todo.id === id);
+        if (todo) {
+            todo.task = newTask;
+            console.log(`Todo ${id} updated to: ${newTask}`);
+        }
+        else {
+            console.log(`Todo with id ${id} not found`);
+        }
+    }
+    listTodos() {
+        // console.log(this.todolist);
+        return this.todolist;
+    }
+}
+const todo = new TodoList();
+todo.addTodo(1, "Learn TypeScript", new Date("2026-05-20"));
+todo.addTodo(2, "Build Todo App", new Date("2026-05-25"));
+todo.addTodo(3, "Play With The Kids", new Date("2026-05-21"));
+todo.removeTodo(3);
+todo.completeTodo(2);
+console.log("Completed Todos:");
+console.log(todo.filterTodosByCompleted(true));
+console.log("Incomplete Todos:");
+console.log(todo.filterTodosByCompleted(false));
+todo.updateTodoTask(1, "Learn Advanced TypeScript");
+console.log("Updated Todo List:");
+console.log(todo.listTodos());
+todo.clearCompletedTodos();
+console.log("Todo List After Clearing Completed Todos:");
+console.log(todo.listTodos());
